@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こどもNISA積立シミュレーター｜18歳時点の評価額を計算</title>
+<meta name="description" content="子どもの年齢・毎月の積立額・想定利回りから、こどもNISAの18歳時点の評価額、運用益、非課税メリットを試算。年間60万円・非課税保有限度額600万円に対応。年次推移表つき。">
+<link rel="canonical" href="https://ada262651-max.github.io/kodomo-nisa/">
+<meta property="og:title" content="こどもNISA積立シミュレーター｜計算ラボ">
+<meta property="og:description" content="こどもNISAの年間投資枠と非課税保有限度額を反映し、18歳時点の評価額と非課税メリットを試算します。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"こどもNISA積立シミュレーター","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"url":"https://ada262651-max.github.io/kodomo-nisa/"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"計算ラボ","item":"https://ada262651-max.github.io/"},{"@type":"ListItem","position":2,"name":"投資・積立","item":"https://ada262651-max.github.io/invest/"},{"@type":"ListItem","position":3,"name":"こどもNISA積立シミュレーター"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"こどもNISAはいつから始まりますか？","acceptedAnswer":{"@type":"Answer","text":"2027年1月からです。その年の1月1日時点で18歳未満の子どもや、その年に生まれた子どもが、つみたて投資枠を利用できます。"}},
+{"@type":"Question","name":"こどもNISAは毎月いくらまで積み立てられますか？","acceptedAnswer":{"@type":"Answer","text":"年間投資枠は60万円です。毎月同じ金額で1年間積み立てる場合は月5万円までで、非課税保有限度額は買付額で600万円です。"}},
+{"@type":"Question","name":"こどもNISAは途中で引き出せますか？","acceptedAnswer":{"@type":"Answer","text":"18歳までは原則として払い出せません。12歳以降は、子どもの教育費・生活費に使う場合に、本人の同意を確認できる書類を添えて親権者等が金融機関に申し出るなど、条件を満たせば払い出せます。災害などやむを得ない場合にも例外があります。"}},
+{"@type":"Question","name":"18歳になったらどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"1月1日時点で18歳以上となる年から、通常のNISAへ自動で移行します。非課税保有期間は無期限で、移行後も保有を続けられます。"}}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-30B1XH4FJL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-30B1XH4FJL');
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="/">計算<span>ラボ</span></a><span class="tagline">無料の計算ツール集</span><a class="searchlink" href="/search/">検索</a></div></header>
+<main>
+<nav class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/invest/">投資・積立</a> ＞ こどもNISA積立シミュレーター</nav>
+<h1>こどもNISA積立シミュレーター</h1>
+<p class="lead">0歳から月3万円を年利5％で積み立てると、200か月（16年8か月）で元本600万円に達します。18歳時点の評価額は9,980,764円、運用益は3,980,764円、課税口座との比較で非課税メリットは約808,692円です。</p>
+<div class="badges"><span class="badge">完全無料・登録不要</span><span class="badge">入力は送信されません</span><span class="badge">年次推移表つき</span></div>
+
+<div class="card">
+<form class="calc" id="calcForm">
+<div><label class="flabel" for="age">子どもの現在の年齢 <small>歳</small></label><input type="number" id="age" value="0" min="0" max="17" step="1" inputmode="numeric" required></div>
+<div><label class="flabel" for="pmt">毎月の積立額 <small>円</small></label><input type="number" id="pmt" value="30000" min="0" step="1" inputmode="numeric" aria-describedby="limitNote" required></div>
+<div><label class="flabel" for="rate">想定利回り（年率）<small>％</small></label><input type="number" id="rate" value="5" min="0" max="30" step="any" inputmode="decimal" required></div>
+</form>
+<div role="status"><p class="note" id="limitNote" hidden>この金額で毎月積み立てると年間投資枠60万円を超えるため、月5万円で計算します。</p></div>
+<div class="result" id="resultBox" aria-live="polite" aria-atomic="true"></div>
+<noscript><p class="note">入力した条件で試算するにはJavaScriptを有効にしてください。計算例と早見表はこのまま読めます。</p></noscript>
+<p class="note">※利回りが一定と仮定した試算です。利回りや元本は保証されません。評価額に手数料は反映していません。制度は今後変更される可能性があります。</p>
+</div>
+
+<h2>年次推移表</h2>
+<p class="note">年は積立開始からの経過年数です。各行は、その年の最後の月の積立を反映した残高です。</p>
+<div class="scroll"><table class="data" id="yearTable"><thead><tr><th scope="col">年</th><th scope="col">元本累計（円）</th><th scope="col">評価額（円）</th><th scope="col">運用益（円）</th></tr></thead><tbody></tbody></table></div>
+
+<h2>計算方法</h2>
+<p>子どもの現在の年齢を入力すると、18歳からその年齢を引いた年数を運用期間として使います。0歳からなら18年、5歳からなら13年、10歳からなら8年です。月単位で計算するため、たとえば5歳からの13年は156か月として扱います。入力するのは年齢だけで、誕生日や実際の買付日は使いません。途中の月から始める場合、初年度に実際に買い付けられる回数は金融機関の積立日程に沿って確認してください。</p>
+<h3>前月末の評価額を運用し、当月分は月末に追加する</h3>
+<p>既存の複利・積立シミュレーションと同じく、入力した年率を12で割って月利を求めます。毎月、前月末の評価額にその月の運用分を反映してから、当月の積立額を足します。月末に買い付けた分が運用されるのは翌月からです。前年までに生じた利益も評価額に含まれるため、その分にも同じ月利が適用されます。</p>
+<span class="formula">今月末の評価額 ＝ 前月末の評価額 ×（1 ＋ 月利）＋ 今月の積立額</span>
+<p>元本累計と評価額は、どちらも0円から計算します。残りの非課税保有限度額が通常の積立額より少ない月は、枠の残額分だけ積み立てます。元本累計が600万円に達したあとは積立額を0円とし、その時点の評価額を18歳まで同じ利回りで運用します。年利0％の場合は評価額と元本累計が同額になり、運用益と非課税メリットはともに0円です。</p>
+<h3>非課税メリットの見方</h3>
+<p>運用益は、18歳時点の評価額から自分で積み立てた元本を引いた金額です。非課税メリットは、同じ運用益を課税口座で得て、18歳時点で利益を確定したと仮定したときにかかる税額の目安です。税率20.315％を掛ける対象は運用益です。この金額は課税口座と比較するためのもので、結果パネルの評価額には足しません。</p>
+<span class="formula">非課税メリット ＝（18歳時点の評価額 − 元本合計）× 20.315％</span>
+<p>計算途中の評価額と運用益は端数を保持し、結果パネルや年次推移表に表示するときに円未満を切り捨てます。実際の商品では価格が上下し、手数料も商品によって異なります。利回りを変えて試すと、同じ積立条件でも運用の前提によって評価額がどの程度変わるかを確認できます。このツールの年次推移は一定の利回りを置いた場合の経過です。</p>
+
+<h2>こどもNISAの制度</h2>
+<h3>2027年1月開始。年間60万円、非課税保有限度額600万円</h3>
+<p>こどもNISAは2027年1月に始まります。その年の1月1日時点で18歳未満の子どもと、その年に生まれた子どもが対象で、利用できるのはつみたて投資枠です。年間投資枠は60万円なので、1年間にわたり毎月同じ金額を買い付けるなら月5万円までに相当します。ツールに5万円を超える金額を入力すると、年間投資枠を超える旨を表示し、月5万円として試算します。</p>
+<p>非課税保有限度額は600万円で、枠の使用額は簿価（買い付けたときの金額）で数えます。たとえば、運用で評価額が600万円を超えた場合も、元本累計がその金額に届いていなければ、この試算では積立を続けます。反対に元本累計が上限に達したら、年次推移表ではその後の元本累計が横ばいになり、想定利回りがプラスなら評価額と運用益だけが増えていきます。</p>
+<h3>18歳以降の移行と払出しの条件</h3>
+<p>1月1日時点で18歳以上となる年から通常のNISAへ自動で移行します。非課税保有期間は無期限なので、移行後も保有を続けられます。シミュレーターでは現在の年齢から18歳までを整数年で試算するため、実際の移行日や、その日までに何回積み立てられるかを知りたい場合は、1月1日時点の年齢と金融機関の買付日程を確認してください。</p>
+<p>18歳までは原則として払い出せません。12歳以降は、子どもの教育費や生活費に充てる場合など、条件を満たせば払い出せます。その場合は子ども本人の同意を示す書類を添え、親権者等が金融機関へ申し出ます。災害などやむを得ない事情にも例外があります。本ツールは途中で払い出さずに保有を続けた場合を試算するため、途中で資金を使う予定があれば、使う時期と払出し条件を合わせて確認してください。制度の詳細はページ末尾の公式資料で確認できます。</p>
+
+<h2>計算例</h2>
+<div class="scroll"><table class="data" id="exampleTable">
+<thead><tr><th scope="col">開始年齢・月額・年利</th><th scope="col">積立月数</th><th scope="col">元本合計</th><th scope="col">18歳時点の評価額</th><th scope="col">運用益</th></tr></thead>
+<tbody>
+<tr><th scope="row">0歳・30,000円・5％</th><td>200か月</td><td>6,000,000円</td><td>9,980,764円</td><td>3,980,764円</td></tr>
+<tr><th scope="row">5歳・20,000円・3％</th><td>156か月</td><td>3,120,000円</td><td>3,810,097円</td><td>690,097円</td></tr>
+<tr><th scope="row">10歳・50,000円・5％</th><td>96か月</td><td>4,800,000円</td><td>5,887,025円</td><td>1,087,025円</td></tr>
+</tbody></table></div>
+<p>0歳から月3万円の例では開始から200か月目に上限に達し、残りの16か月は積立をせず運用だけを続けます。5歳から月2万円の例では156か月間積み立てても600万円に届かないため、18歳になるまで毎月の買付額は同じです。10歳から月5万円の例では毎年の投資枠を使い切る一方、運用期間が8年のため、元本は600万円に届きません。このように、年間投資枠を使い切るかどうかと、非課税保有限度額に達するかどうかは、それぞれ確認する必要があります。</p>
+
+<h2>早見表（0歳から始めて年利5％の場合）</h2>
+<div class="scroll"><table class="data" id="quickTable">
+<thead><tr><th scope="col">毎月の積立額</th><th scope="col">積立月数</th><th scope="col">元本合計</th><th scope="col">18歳時点の評価額</th><th scope="col">運用益</th></tr></thead>
+<tbody>
+<tr><th scope="row">10,000円</th><td>216か月</td><td>2,160,000円</td><td>3,492,020円</td><td>1,332,020円</td></tr>
+<tr><th scope="row">30,000円</th><td>200か月</td><td>6,000,000円</td><td>9,980,764円</td><td>3,980,764円</td></tr>
+<tr><th scope="row">50,000円</th><td>120か月</td><td>6,000,000円</td><td>11,573,075円</td><td>5,573,075円</td></tr>
+</tbody></table></div>
+<p>月1万円では18歳まで積立が続きます。月3万円と月5万円では最終的な元本はいずれも600万円ですが、上限に達する時期が異なります。月5万円では早い時期に買い付ける元本が多く、その分だけ長く運用されるので、同じ利回りでも18歳時点の評価額は異なります。毎月の負担と運用期間を合わせて比較するときは、評価額だけでなく、元本合計と積立が終わる月にも注目してください。</p>
+<p>途中の残高を知りたいときは、年次推移表で、使いたい時期に近い経過年数の行を見ます。たとえば現在5歳であれば、7年目の行は12歳ごろの評価額の目安です。表で確認できるのはその時点の運用残高であり、実際に引き出せるかどうかは払出しの条件で決まります。</p>
+
+<h2>よくある質問</h2>
+<details class="faq"><summary>こどもNISAはいつから始まりますか？</summary><p>2027年1月からです。その年の1月1日時点で18歳未満の子どもや、その年に生まれた子どもが、つみたて投資枠を利用できます。</p></details>
+<details class="faq"><summary>こどもNISAは毎月いくらまで積み立てられますか？</summary><p>年間投資枠は60万円です。毎月同じ金額で1年間積み立てる場合は月5万円までで、非課税保有限度額は買付額で600万円です。</p></details>
+<details class="faq"><summary>こどもNISAは途中で引き出せますか？</summary><p>18歳までは原則として払い出せません。12歳以降は、子どもの教育費・生活費に使う場合に、本人の同意を確認できる書類を添えて親権者等が金融機関に申し出るなど、条件を満たせば払い出せます。災害などやむを得ない場合にも例外があります。</p></details>
+<details class="faq"><summary>18歳になったらどうなりますか？</summary><p>1月1日時点で18歳以上となる年から、通常のNISAへ自動で移行します。非課税保有期間は無期限で、移行後も保有を続けられます。</p></details>
+
+<h2>関連ツール</h2>
+<div class="toolgrid">
+<a class="toolcard" href="/fukuri-tsumitate/"><span class="t">複利・積立シミュレーション</span><div class="d">積立期間を自由に指定でき、目標額から毎月の積立額を逆算できます。</div></a>
+<a class="toolcard" href="/ideco-setsuzei/"><span class="t">iDeCo節税シミュレーション</span><div class="d">年収と掛金から所得税・住民税の軽減額を試算できます。</div></a>
+</div>
+
+<p class="meta">公開日：<time datetime="2026-12-06">2026-12-06</time><br>出典：<a href="https://www.fsa.go.jp/policy/nisa2/know/index.html">金融庁「NISAを知る」</a>、<a href="https://www.fsa.go.jp/news/r7/sonota/20251226-2/01.pdf">金融庁「令和8（2026）年度税制改正について」</a>、<a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_01.html">財務省「令和8年度税制改正の大綱」</a>（確認日：<time datetime="2026-12-06">2026-12-06</time>）</p>
+</main>
+<footer class="site"><div class="wrap">
+<nav><a href="/about/">運営者情報</a><a href="/editorial/">編集方針・検証方法</a><a href="/privacy/">プライバシーポリシー</a></nav>
+<p>計算ラボの計算結果は目安です。税金・制度が関わる判断は、必ず公式情報や専門家でご確認ください。入力した数値はブラウザ内でのみ処理され、送信されません。</p>
+</div></footer>
+<script src="/common.js?v=2"></script>
+<script>
+(function () {
+  const monthsPerYear = 12;
+  const monthlyLimit = 50000;
+  const principalLimit = 6000000;
+  const taxRate = 0.20315;
+  const yen = new Intl.NumberFormat("ja-JP");
+  const format = value => yen.format(Math.floor(value));
+
+  const form = document.getElementById("calcForm");
+  const age = document.getElementById("age");
+  const pmt = document.getElementById("pmt");
+  const rate = document.getElementById("rate");
+  const limitNote = document.getElementById("limitNote");
+  const resultBox = document.getElementById("resultBox");
+  const yearTable = document.querySelector("#yearTable tbody");
+
+  function simulate(age, monthlyAmount, annualRate) {
+    const months = (18 - age) * monthsPerYear;
+    const growth = 1 + annualRate / 100 / monthsPerYear;
+    let principal = 0;
+    let balance = 0;
+    let limitMonth = 0;
+    let rows = "";
+
+    for (let month = 1; month <= months; month++) {
+      const contribution = Math.min(monthlyAmount, principalLimit - principal);
+      balance = balance * growth + contribution;
+      principal += contribution;
+
+      if (contribution > 0 && principal === principalLimit) {
+        limitMonth = month;
+      }
+      if (month % monthsPerYear === 0) {
+        rows += `<tr><td>${month / monthsPerYear}年</td><td>${format(principal)}</td><td>${format(balance)}</td><td>${format(balance - principal)}</td></tr>`;
+      }
+    }
+    const gain = balance - principal;
+    return { principal, balance, gain, taxBenefit: gain * taxRate, limitMonth, rows };
+  }
+
+  function calc() {
+    const monthlyAmount = pmt.valueAsNumber;
+    limitNote.hidden = !(monthlyAmount > monthlyLimit);
+    if (!form.checkValidity()) {
+      resultBox.textContent = "年齢は0〜17歳の整数、月額は0円以上の整数、利回りは0〜30％で入力してください。";
+      yearTable.replaceChildren();
+      return;
+    }
+
+    const result = simulate(age.valueAsNumber, Math.min(monthlyAmount, monthlyLimit), rate.valueAsNumber);
+    const bar = result.gain > 0 && typeof stackBar === "function" ? stackBar([
+      { label: "元本", value: result.principal, cls: "sg-base" },
+      { label: "運用益", value: result.gain, cls: "sg-gain" }
+    ]) : "";
+    const limitStatus = result.limitMonth ? `開始から${result.limitMonth}か月目` : "18歳までに到達しません";
+
+    yearTable.innerHTML = result.rows;
+    resultBox.innerHTML = `<div>18歳時点の評価額</div><div class="big">${format(result.balance)} 円</div>${bar}
+      <table><tr><td>元本合計</td><td>${format(result.principal)} 円</td></tr>
+      <tr><td>運用益</td><td>${format(result.gain)} 円</td></tr>
+      <tr><td>非課税メリット</td><td>${format(result.taxBenefit)} 円</td></tr>
+      <tr><td>600万円の上限到達</td><td>${limitStatus}</td></tr></table>`;
+  }
+
+  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("input", calc);
+  calc();
+})();
+</script>
+</body>
+</html>
