@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>手取り計算｜年収から手取り額と内訳を計算</title>
+<title>手取り計算｜年収から年額・月額の手取りと控除内訳を計算（2026年対応）</title>
 <meta name="description" content="年収を入れるだけで手取り額を計算。社会保険料（健康保険・厚生年金・雇用保険・子ども子育て支援金）・所得税・住民税の内訳が分かります。令和8年（2026年）の税制・料率に対応。都道府県別の健康保険料率、配偶者・扶養控除にも対応。完全無料・登録不要。">
 <link rel="canonical" href="https://ada262651-max.github.io/tedori/">
-<meta property="og:title" content="手取り計算｜計算ラボ">
+<meta property="og:title" content="手取り計算｜年収から年額・月額の手取りと控除内訳を計算（2026年対応）">
 <meta property="og:description" content="年収から手取り額と、社保・所得税・住民税の内訳を計算。令和8年対応。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="/style.css?v=2">
@@ -39,6 +39,7 @@
 <nav class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/money/">お金の計算</a> ＞ 手取り計算</nav>
 <h1>手取り計算</h1>
 <p class="lead">年収500万円・東京都・40歳未満・扶養なしの場合、手取りは年額3,942,067円（月額約32万8,506円）です。年収を入力すると、手取り額（年額・月額）と、社会保険料・所得税・住民税の内訳を計算します。令和8年分の所得税（基礎控除104万円）と、令和8年度の社会保険料率に対応しています。</p>
+<p><a href="#calcForm">年収を入力して計算</a> ／ <a href="#income-table">年収別の手取りを比べる</a></p>
 <div class="badges"><span class="badge">令和8年（2026年）対応</span><span class="badge">完全無料・登録不要</span><span class="badge">入力は送信されません</span><span class="badge">都道府県別の料率対応</span></div>
 
 <div class="card">
@@ -64,6 +65,31 @@
 <p class="note" id="premiseNote"></p>
 <p class="note">※計算結果は目安です。住民税は「前年も同じ年収だった場合」の年額で、翌年度に課税される金額として試算しています。扶養親族は所得要件（合計所得62万円以下）を満たす前提です。所得金額調整控除・特定親族特別控除・生命保険料控除・住宅ローン控除・ふるさと納税等は対象外です。</p>
 </div>
+
+<h2 id="income-table">年収別 手取り早見表</h2>
+<p>東京都・40歳未満・扶養なし・配偶者なし・賞与なしの場合の試算です。条件が違う場合は上の計算フォームで確認してください。</p>
+<div class="scroll"><table class="data">
+<thead><tr><th>年収</th><th>手取り年額</th><th>手取り月額</th><th>手取り率</th></tr></thead>
+<tbody>
+<tr><td><a href="/tedori/300/">3,000,000円</a></td><td>2,399,924円</td><td>199,994円</td><td>80.0％</td></tr>
+<tr><td><a href="/tedori/350/">3,500,000円</a></td><td>2,787,169円</td><td>232,264円</td><td>79.6％</td></tr>
+<tr><td><a href="/tedori/400/">4,000,000円</a></td><td>3,168,221円</td><td>264,018円</td><td>79.2％</td></tr>
+<tr><td><a href="/tedori/450/">4,500,000円</a></td><td>3,547,914円</td><td>295,660円</td><td>78.8％</td></tr>
+<tr><td><a href="/tedori/500/">5,000,000円</a></td><td>3,942,067円</td><td>328,506円</td><td>78.8％</td></tr>
+<tr><td><a href="/tedori/550/">5,500,000円</a></td><td>4,285,439円</td><td>357,120円</td><td>77.9％</td></tr>
+<tr><td><a href="/tedori/600/">6,000,000円</a></td><td>4,661,928円</td><td>388,494円</td><td>77.7％</td></tr>
+<tr><td><a href="/tedori/650/">6,500,000円</a></td><td>5,038,215円</td><td>419,851円</td><td>77.5％</td></tr>
+<tr><td><a href="/tedori/700/">7,000,000円</a></td><td>5,308,668円</td><td>442,389円</td><td>75.8％</td></tr>
+<tr><td><a href="/tedori/750/">7,500,000円</a></td><td>5,634,621円</td><td>469,552円</td><td>75.1％</td></tr>
+<tr><td><a href="/tedori/800/">8,000,000円</a></td><td>5,947,601円</td><td>495,633円</td><td>74.3％</td></tr>
+<tr><td><a href="/tedori/850/">8,500,000円</a></td><td>6,296,455円</td><td>524,705円</td><td>74.1％</td></tr>
+<tr><td><a href="/tedori/900/">9,000,000円</a></td><td>6,615,667円</td><td>551,306円</td><td>73.5％</td></tr>
+<tr><td><a href="/tedori/950/">9,500,000円</a></td><td>6,944,784円</td><td>578,732円</td><td>73.1％</td></tr>
+<tr><td><a href="/tedori/1000/">10,000,000円</a></td><td>7,274,205円</td><td>606,184円</td><td>72.7％</td></tr>
+</tbody></table></div>
+<p class="note">※この早見表は、このページの計算エンジンと同じ計算（令和8年仕様）で作成しています。年収が上がるほど手取り率が下がるのは、所得税の累進税率のためです。</p>
+<p>各年収の内訳や制度上のポイントは、年収のリンク先の個別ページ（<a href="/tedori/500/">年収500万円の手取り</a>など）で解説しています。</p>
+<p>月給ベースで探す場合は<a href="/tedori/monthly/">月給別 手取り早見表</a>（月給→手取りと、手取り→必要な月給の両方向）、勤務地による差は<a href="/tedori/todofuken/">都道府県別 手取り早見表</a>（47都道府県×年収6帯）をご覧ください。</p>
 
 <h2>手取りの計算の流れ</h2>
 <p>手取りは「額面年収 − 社会保険料 − 所得税 − 住民税」です。ただし税金は年収そのものにかかるのではなく、次の流れで計算します。</p>
@@ -102,31 +128,6 @@
 <tr><td>207万円</td><td>配偶者特別控除がなくなるライン</td></tr>
 </tbody></table></div>
 <p class="note">※「106万円の壁」と言われた月額賃金8.8万円の要件は、短時間労働者の社会保険適用では2026年10月に撤廃されました。現在は週の労働時間などの要件で加入が判定されます。</p>
-
-<h2>年収別 手取り早見表</h2>
-<p>東京都・40歳未満・扶養なし・配偶者なし・賞与なしの場合の試算です。条件が違う場合は上の計算フォームで確認してください。</p>
-<div class="scroll"><table class="data">
-<thead><tr><th>年収</th><th>手取り年額</th><th>手取り月額</th><th>手取り率</th></tr></thead>
-<tbody>
-<tr><td><a href="/tedori/300/">3,000,000円</a></td><td>2,399,924円</td><td>199,994円</td><td>80.0％</td></tr>
-<tr><td><a href="/tedori/350/">3,500,000円</a></td><td>2,787,169円</td><td>232,264円</td><td>79.6％</td></tr>
-<tr><td><a href="/tedori/400/">4,000,000円</a></td><td>3,168,221円</td><td>264,018円</td><td>79.2％</td></tr>
-<tr><td><a href="/tedori/450/">4,500,000円</a></td><td>3,547,914円</td><td>295,660円</td><td>78.8％</td></tr>
-<tr><td><a href="/tedori/500/">5,000,000円</a></td><td>3,942,067円</td><td>328,506円</td><td>78.8％</td></tr>
-<tr><td><a href="/tedori/550/">5,500,000円</a></td><td>4,285,439円</td><td>357,120円</td><td>77.9％</td></tr>
-<tr><td><a href="/tedori/600/">6,000,000円</a></td><td>4,661,928円</td><td>388,494円</td><td>77.7％</td></tr>
-<tr><td><a href="/tedori/650/">6,500,000円</a></td><td>5,038,215円</td><td>419,851円</td><td>77.5％</td></tr>
-<tr><td><a href="/tedori/700/">7,000,000円</a></td><td>5,308,668円</td><td>442,389円</td><td>75.8％</td></tr>
-<tr><td><a href="/tedori/750/">7,500,000円</a></td><td>5,634,621円</td><td>469,552円</td><td>75.1％</td></tr>
-<tr><td><a href="/tedori/800/">8,000,000円</a></td><td>5,947,601円</td><td>495,633円</td><td>74.3％</td></tr>
-<tr><td><a href="/tedori/850/">8,500,000円</a></td><td>6,296,455円</td><td>524,705円</td><td>74.1％</td></tr>
-<tr><td><a href="/tedori/900/">9,000,000円</a></td><td>6,615,667円</td><td>551,306円</td><td>73.5％</td></tr>
-<tr><td><a href="/tedori/950/">9,500,000円</a></td><td>6,944,784円</td><td>578,732円</td><td>73.1％</td></tr>
-<tr><td><a href="/tedori/1000/">10,000,000円</a></td><td>7,274,205円</td><td>606,184円</td><td>72.7％</td></tr>
-</tbody></table></div>
-<p class="note">※この早見表は、このページの計算エンジンと同じ計算（令和8年仕様）で作成しています。年収が上がるほど手取り率が下がるのは、所得税の累進税率のためです。</p>
-<p>各年収の内訳や制度上のポイントは、年収のリンク先の個別ページ（<a href="/tedori/500/">年収500万円の手取り</a>など）で解説しています。</p>
-<p>月給ベースで探す場合は<a href="/tedori/monthly/">月給別 手取り早見表</a>（月給→手取りと、手取り→必要な月給の両方向）、勤務地による差は<a href="/tedori/todofuken/">都道府県別 手取り早見表</a>（47都道府県×年収6帯）をご覧ください。</p>
 
 <h3>計算例：年収500万円（東京都・40歳未満・扶養なし）</h3>
 <table class="data"><tbody>
