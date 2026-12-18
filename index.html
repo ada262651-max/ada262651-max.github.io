@@ -91,7 +91,9 @@
 <div class="result" id="mini-tedori-result" aria-live="polite"></div>
 <p class="note">会社員・協会けんぽ・賞与なし（年収＝月給×12）・配偶者なし・扶養親族なしで試算しています。計算結果は目安です。</p>
 <p><a href="/tedori/">配偶者・扶養・会社負担まで詳しく計算する → 手取り計算（本体）</a></p>
+<div id="p8-links" data-version="old">
 <p class="note">次の疑問もすぐ分かります：<a href="/tedori/monthly/30/">手取り30万円に必要な月給は？</a>／<a href="/tedori/monthly/">月給から手取り・手取りから必要な月給（月給別早見表）</a>／<a href="/tedori/500/">年収500万円の手取りはいくら？（年収別早見表）</a></p>
+</div>
 </div>
 </section>
 
@@ -361,6 +363,36 @@ function computeTedori(o){
     return yen(v / 10000) + "万円";
   });
   calc();
+})();
+</script>
+<script>
+(function(){
+  var links = document.getElementById("p8-links");
+  if (!links || links.dataset.p8Initialized === "true") return;
+  links.dataset.p8Initialized = "true";
+
+  var version = links.dataset.version;
+  var selected = false;
+
+  function sendEvent(name){
+    try {
+      if (typeof gtag === "function") {
+        gtag("event", name, {p8_version: version});
+      }
+    } catch {
+      // Analytics errors must not interrupt the page.
+    }
+  }
+
+  links.addEventListener("click", function(event){
+    if (selected || !(event.target instanceof Element)) return;
+    var link = event.target.closest("a[href]");
+    if (!link || !links.contains(link)) return;
+    selected = true;
+    sendEvent("p8_select");
+  });
+
+  sendEvent("p8_view");
 })();
 </script>
 </body>
